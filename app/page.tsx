@@ -125,8 +125,13 @@ export default function Page() {
           <div className="network-orbit network-orbit-two absolute inset-20 rounded-full border border-accent/20" />
           <div className="network-orbit network-orbit-three absolute inset-32 rounded-full border border-accent/15" />
           <div className="network-scan absolute inset-x-8 top-1/2 h-px bg-accent/50" />
-          <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/10 shadow-[0_0_80px_var(--accent)]"><span className="network-core absolute inset-3 rounded-full border border-accent/60" /><Zap className="relative z-10 size-10 text-accent" /></div>
-          {[['18%', '24%'], ['74%', '18%'], ['22%', '76%'], ['78%', '70%']].map(([x, y], i) => <span key={i} className={`network-node network-node-${i + 1} absolute size-3 rounded-full bg-accent shadow-[0_0_20px_var(--accent)]`} style={{ left: x, top: y }} />)}
+          <div className="network-link network-link-a absolute left-[22%] top-[28%] h-px w-[58%]" />
+          <div className="network-link network-link-b absolute left-[22%] top-[28%] h-[48%] w-px" />
+          <div className="network-link network-link-c absolute left-[22%] top-[76%] h-px w-[58%]" />
+          <div className="network-link network-link-d absolute left-[80%] top-[28%] h-[48%] w-px" />
+          <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[2rem] border border-accent/70 bg-accent/10 shadow-[0_0_80px_var(--accent)]"><span className="network-core absolute inset-3 rounded-[1.25rem] border border-accent/60" /><Zap className="relative z-10 size-10 text-accent" /></div>
+          {[['18%', '24%'], ['74%', '24%'], ['18%', '72%'], ['74%', '72%']].map(([x, y], i) => <div key={i} className={`network-node network-node-${i + 1} absolute grid size-14 place-items-center border border-accent/60 bg-background/90 font-mono text-[8px] tracking-[0.12em] text-accent shadow-[0_0_24px_var(--accent)]`} style={{ left: x, top: y }}><span>{['BLOCK', 'VALIDATOR', 'WALLET', 'DAO'][i]}</span></div>)}
+          <div className="network-packet absolute size-1.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
           <div className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.15em] text-muted-foreground">{t.live}</div>
           <div className="absolute right-5 top-5 font-mono text-[10px] tracking-[0.15em] text-accent">MAKEO-01 / ONCHAIN</div>
         </div>

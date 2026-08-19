@@ -59,7 +59,13 @@ body { @apply bg-background text-foreground; }
 .network-orbit-three { animation-duration: 9s; }
 .network-scan { animation: scan-line 3.6s ease-in-out infinite; box-shadow: 0 0 14px var(--accent); }
 .network-core { animation: core-pulse 2.2s ease-in-out infinite; }
-.network-node { animation: node-pulse 2.4s ease-in-out infinite; }
+.network-node { animation: node-pulse 2.4s ease-in-out infinite; clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%); }
+.network-link { background: var(--accent); opacity: .3; transform-origin: left center; box-shadow: 0 0 8px var(--accent); }
+.network-link-a { animation: link-pulse 2.8s ease-in-out infinite; }
+.network-link-b { animation: link-pulse 3.2s ease-in-out -.8s infinite; }
+.network-link-c { animation: link-pulse 2.4s ease-in-out -1.4s infinite; }
+.network-link-d { animation: link-pulse 3.6s ease-in-out -1.9s infinite; }
+.network-packet { left: 22%; top: 28%; animation: packet-route 5s linear infinite; }
 .network-node-2 { animation-delay: -.6s; }
 .network-node-3 { animation-delay: -1.2s; }
 .network-node-4 { animation-delay: -1.8s; }
@@ -68,6 +74,8 @@ body { @apply bg-background text-foreground; }
 @keyframes scan-line { 0%, 100% { opacity: .15; transform: scaleX(.35); } 50% { opacity: .9; transform: scaleX(1); } }
 @keyframes core-pulse { 0%, 100% { transform: scale(.78); opacity: .35; } 50% { transform: scale(1); opacity: 1; } }
 @keyframes node-pulse { 0%, 100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.35); opacity: 1; } }
+@keyframes link-pulse { 0%, 100% { opacity: .18; } 50% { opacity: .75; } }
+@keyframes packet-route { 0% { left: 22%; top: 28%; opacity: 0; } 8% { opacity: 1; } 25% { left: 80%; top: 28%; } 50% { left: 80%; top: 76%; } 75% { left: 22%; top: 76%; } 92%, 100% { left: 22%; top: 28%; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .network-orbit, .network-scan, .network-core, .network-node { animation: none; }
