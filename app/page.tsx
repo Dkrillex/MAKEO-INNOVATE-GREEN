@@ -1,82 +1,114 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown, Menu, X, Zap, ShieldCheck, Boxes, Network } from 'lucide-react'
+import { ArrowUpRight, Menu, X, Zap, ShieldCheck, Boxes, Network } from 'lucide-react'
 
-const navItems = [
-  { label: '产品', href: '#products' },
-  { label: '解决方案', href: '#products' },
-  { label: '生态', href: '#ecosystem' },
-  { label: '关于我们', href: '#contact' },
-]
+type Locale = 'en' | 'zh'
 
-const capabilities = [
-  {
-    icon: Network,
-    eyebrow: '01 / NETWORK',
-    title: '让价值自由流动',
-    text: '我们构建连接现实世界与链上经济的开放网络，让每一次交易、协作和创造都更高效。',
+const copy = {
+  en: {
+    nav: ['Products', 'Solutions', 'Ecosystem', 'About us'],
+    heroTag: 'WEB3 INFRASTRUCTURE / 2026',
+    heroTitle: <>Build the rails<br /><span className="text-accent">for open value.</span></>,
+    heroText: 'MAKEO INNOVATE PTE builds next-generation infrastructure for an open economy — faster, safer, and closer to everyone.',
+    explore: 'Explore products',
+    whitepaper: 'Read whitepaper',
+    productsLabel: 'WHAT WE BUILD',
+    productsTitle: <>Complex technology,<br />simply at work.</>,
+    productsIntro: 'We do not predict the future. We lay its foundations.',
+    ecosystemLabel: 'THE ECOSYSTEM',
+    ecosystemTitle: <>Open networks create<br />real growth.</>,
+    contactLabel: 'BUILD WITH US',
+    contactTitle: <>The next layer<br />starts now.</>,
+    connect: 'Start a conversation',
+    live: 'LIVE NETWORK / 11.4K TPS',
+    footer: 'BUILT FOR AN OPEN INTERNET',
   },
-  {
-    icon: ShieldCheck,
-    eyebrow: '02 / TRUST',
-    title: '把信任写进协议',
-    text: '从底层安全到数据透明，Nova Layer 让复杂的数字资产基础设施变得清晰、可靠。',
+  zh: {
+    nav: ['产品', '解决方案', '生态', '关于我们'],
+    heroTag: 'WEB3 基础设施 / 2026',
+    heroTitle: <>重塑价值<br /><span className="text-accent">流动的方式。</span></>,
+    heroText: 'MAKEO INNOVATE PTE 为开放经济打造下一代基础设施。更快、更安全，也更接近每一个人。',
+    explore: '探索产品',
+    whitepaper: '阅读白皮书',
+    productsLabel: '我们构建什么',
+    productsTitle: <>复杂的技术，<br />简单地工作。</>,
+    productsIntro: '我们不预测未来。我们为它铺设底层。',
+    ecosystemLabel: '生态系统',
+    ecosystemTitle: <>开放，才有<br />真正的增长。</>,
+    contactLabel: '与我们共建',
+    contactTitle: <>下一层，<br />现在开始。</>,
+    connect: '开始连接',
+    live: '实时网络 / 11.4K TPS',
+    footer: '为开放互联网而构建',
   },
-  {
-    icon: Boxes,
-    eyebrow: '03 / BUILD',
-    title: '为下一代而构建',
-    text: '一套为开发者准备的模块化工具，让团队可以专注于产品，而不是重复造轮子。',
-  },
-]
+} as const
+
+const capabilities = {
+  en: [
+    { icon: Network, eyebrow: '01 / NETWORK', title: 'Move value freely', text: 'An open network connecting the physical world with onchain economies, making every transaction and collaboration more efficient.' },
+    { icon: ShieldCheck, eyebrow: '02 / TRUST', title: 'Trust, written in code', text: 'From foundational security to transparent data, we make digital asset infrastructure clear, dependable, and ready to scale.' },
+    { icon: Boxes, eyebrow: '03 / BUILD', title: 'Build what comes next', text: 'Modular tools for developers, so teams can focus on products instead of rebuilding the same rails.' },
+  ],
+  zh: [
+    { icon: Network, eyebrow: '01 / NETWORK', title: '让价值自由流动', text: '我们构建连接现实世界与链上经济的开放网络，让每一次交易、协作和创造都更高效。' },
+    { icon: ShieldCheck, eyebrow: '02 / TRUST', title: '把信任写进协议', text: '从底层安全到数据透明，让复杂的数字资产基础设施变得清晰、可靠。' },
+    { icon: Boxes, eyebrow: '03 / BUILD', title: '为下一代而构建', text: '一套为开发者准备的模块化工具，让团队可以专注于产品，而不是重复造轮子。' },
+  ],
+} as const
 
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState('产品')
+  const [locale, setLocale] = useState<Locale>('en')
+  const [active, setActive] = useState(0)
+  const t = copy[locale]
+  const items = t.nav.map((label, index) => ({ label, href: index === 0 || index === 1 ? '#products' : index === 2 ? '#ecosystem' : '#contact' }))
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <div className="noise" aria-hidden="true" />
       <header className="relative z-20 border-b border-border/70">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-          <a href="#top" className="flex items-center gap-3" aria-label="Nova Layer 首页">
+          <a href="#top" className="flex items-center gap-3" aria-label="MAKEO INNOVATE PTE home">
             <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
               <Zap className="size-4 fill-current" />
             </span>
-            <span className="font-mono text-sm font-bold tracking-[0.18em]">NOVA LAYER</span>
+            <span className="font-mono text-sm font-bold tracking-[0.18em]">MAKEO INNOVATE</span>
           </a>
           <nav className="hidden items-center gap-8 md:flex" aria-label="主导航">
-            {navItems.map((item) => (
-              <a key={item.label} href={item.href} onClick={() => setActive(item.label)} className={`text-sm transition-colors ${active === item.label ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
+            {items.map((item, index) => (
+              <a key={item.label} href={item.href} onClick={() => setActive(index)} className={`text-sm transition-colors ${active === index ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
                 {item.label}
               </a>
             ))}
           </nav>
-          <a href="#contact" className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105 md:flex">
-            开始连接 <ArrowUpRight className="size-4" />
-          </a>
+          <div className="hidden items-center gap-3 md:flex">
+            <button type="button" onClick={() => setLocale(locale === 'en' ? 'zh' : 'en')} className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground transition-colors hover:text-foreground" aria-label="Switch language">{locale === 'en' ? '中 / EN' : 'EN / 中'}</button>
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105">
+              {t.connect} <ArrowUpRight className="size-4" />
+            </a>
+          </div>
           <button className="md:hidden" aria-label={menuOpen ? '关闭菜单' : '打开菜单'} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
-        {menuOpen && <nav className="border-t border-border/70 px-6 py-4 md:hidden">{navItems.map((item) => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block py-3 text-sm text-muted-foreground">{item.label}</a>)}</nav>}
+        {menuOpen && <nav className="border-t border-border/70 px-6 py-4 md:hidden">{items.map((item) => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block py-3 text-sm text-muted-foreground">{item.label}</a>)}<button type="button" onClick={() => setLocale(locale === 'en' ? 'zh' : 'en')} className="py-3 font-mono text-[10px] tracking-[0.15em] text-accent">{locale === 'en' ? '切换中文 / SWITCH TO 中文' : 'SWITCH TO ENGLISH / 切换英文'}</button></nav>}
       </header>
 
       <section id="top" className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-32">
         <div className="relative z-10">
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
-            <span className="size-1.5 animate-pulse rounded-full bg-accent" /> WEB3 INFRASTRUCTURE / 2026
+            <span className="size-1.5 animate-pulse rounded-full bg-accent" /> {t.heroTag}
           </div>
           <h1 className="max-w-3xl text-balance font-sans text-5xl font-medium leading-[0.98] tracking-[-0.065em] sm:text-7xl lg:text-[6.8rem]">
-            重塑价值<br /><span className="text-accent">流动的方式。</span>
+{t.heroTitle}
           </h1>
           <p className="mt-8 max-w-md text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-            Nova Layer 为开放经济打造下一代基础设施。更快、更安全，也更接近每一个人。
+            {t.heroText}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#products" className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:gap-5">探索产品 <ArrowUpRight className="size-4" /></a>
-            <a href="#ecosystem" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-card">阅读白皮书 <ArrowUpRight className="size-4" /></a>
+            <a href="#products" className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:gap-5">{t.explore} <ArrowUpRight className="size-4" /></a>
+            <a href="#ecosystem" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-card">{t.whitepaper} <ArrowUpRight className="size-4" /></a>
           </div>
         </div>
         <div className="relative min-h-[400px] lg:min-h-[520px]" aria-label="Nova Layer 网络可视化">
@@ -86,22 +118,22 @@ export default function Page() {
           <div className="absolute inset-32 rounded-full border border-accent/15" />
           <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent/50 bg-accent/10 shadow-[0_0_80px_var(--accent)]"><Zap className="size-10 text-accent" /></div>
           {[['18%', '24%'], ['74%', '18%'], ['22%', '76%'], ['78%', '70%']].map(([x, y], i) => <span key={i} className="absolute size-3 rounded-full bg-accent shadow-[0_0_20px_var(--accent)]" style={{ left: x, top: y }} />)}
-          <div className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.15em] text-muted-foreground">LIVE NETWORK / 11.4K TPS</div>
+          <div className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.15em] text-muted-foreground">{t.live}</div>
           <div className="absolute right-5 top-5 font-mono text-[10px] tracking-[0.15em] text-accent">NOVA-01</div>
         </div>
       </section>
 
       <section id="products" className="border-y border-border/70 bg-card/40">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-          <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">WHAT WE BUILD</p><h2 className="mt-4 max-w-xl text-4xl font-medium tracking-[-0.045em] sm:text-5xl">复杂的技术，<br />简单地工作。</h2></div><p className="max-w-xs text-sm leading-6 text-muted-foreground">我们不预测未来。我们为它铺设底层。</p></div>
-          <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">{capabilities.map(({ icon: Icon, eyebrow, title, text }) => <article key={eyebrow} className="group bg-background p-8 transition-colors hover:bg-card md:p-10"><Icon className="mb-16 size-7 text-accent transition-transform group-hover:scale-110" /><p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">{eyebrow}</p><h3 className="mt-4 text-2xl font-medium tracking-tight">{title}</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">{text}</p><ArrowUpRight className="mt-10 size-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></article>)}</div>
+          <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">{t.productsLabel}</p><h2 className="mt-4 max-w-xl text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{t.productsTitle}</h2></div><p className="max-w-xs text-sm leading-6 text-muted-foreground">{t.productsIntro}</p></div>
+          <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">{capabilities[locale].map(({ icon: Icon, eyebrow, title, text }) => <article key={eyebrow} className="group bg-background p-8 transition-colors hover:bg-card md:p-10"><Icon className="mb-16 size-7 text-accent transition-transform group-hover:scale-110" /><p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">{eyebrow}</p><h3 className="mt-4 text-2xl font-medium tracking-tight">{title}</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">{text}</p><ArrowUpRight className="mt-10 size-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></article>)}</div>
         </div>
       </section>
 
-      <section id="ecosystem" className="mx-auto max-w-7xl px-6 py-24 lg:px-10"><div className="grid gap-12 lg:grid-cols-2"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">THE ECOSYSTEM</p><h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">开放，才有<br />真正的增长。</h2></div><div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-6 font-mono text-xs tracking-[0.15em] text-muted-foreground"><span>POLYGON</span><span>ARBITRUM</span><span>CHAINLINK</span><span>BASE</span><span>OP MAINNET</span><span>+ 120 BUILDERS</span></div></div></section>
+      <section id="ecosystem" className="mx-auto max-w-7xl px-6 py-24 lg:px-10"><div className="grid gap-12 lg:grid-cols-2"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">{t.ecosystemLabel}</p><h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{t.ecosystemTitle}</h2></div><div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-6 font-mono text-xs tracking-[0.15em] text-muted-foreground"><span>POLYGON</span><span>ARBITRUM</span><span>CHAINLINK</span><span>BASE</span><span>OP MAINNET</span><span>+ 120 BUILDERS</span></div></div></section>
 
-      <section id="contact" className="mx-6 mb-6 rounded-[2rem] bg-primary px-6 py-20 text-primary-foreground sm:px-12 lg:mx-10 lg:px-20"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">BUILD WITH US</p><h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-[-0.05em] sm:text-6xl">下一层，<br />现在开始。</h2></div><a href="mailto:hello@novalayer.xyz" className="inline-flex w-fit items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-105">hello@novalayer.xyz <ArrowUpRight className="size-4" /></a></div></section>
-      <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 font-mono text-[10px] tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-10"><span>© 2026 NOVA LAYER FOUNDATION</span><span>BUILT FOR AN OPEN INTERNET ↗</span></footer>
+      <section id="contact" className="mx-6 mb-6 rounded-[2rem] bg-primary px-6 py-20 text-primary-foreground sm:px-12 lg:mx-10 lg:px-20"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">{t.contactLabel}</p><h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-[-0.05em] sm:text-6xl">{t.contactTitle}</h2><p className="mt-6 max-w-md text-sm leading-6 text-primary-foreground/70">MAKEO INNOVATE PTE<br />417 Ang Mo Kio Avenue 10, #10-1025<br />Teck Ghee Heartlands, Singapore 560417</p></div><a href="mailto:hello@makeoinnovate.com" className="inline-flex w-fit items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-105">hello@makeoinnovate.com <ArrowUpRight className="size-4" /></a></div></section>
+      <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 font-mono text-[10px] tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-10"><span>© 2026 MAKEO INNOVATE PTE</span><span>{t.footer} ↗</span></footer>
     </main>
   )
 }

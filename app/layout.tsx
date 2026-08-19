@@ -8,8 +8,8 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 const notoSansSC = Noto_Sans_SC({ subsets: ['latin'], variable: '--font-noto-sc' })
 
 export const metadata: Metadata = {
-  title: 'Nova Layer — 重塑价值流动的方式',
-  description: 'Nova Layer 为开放经济打造下一代 Web3 基础设施。',
+  title: 'MAKEO INNOVATE PTE — Web3 Infrastructure',
+  description: 'MAKEO INNOVATE PTE builds next-generation Web3 infrastructure for an open economy.',
   generator: 'v0.app',
 }
 
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN" className="bg-background">
+    <html lang="en" className="bg-background">
       <body className={`${geist.variable} ${geistMono.variable} ${notoSansSC.variable} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
