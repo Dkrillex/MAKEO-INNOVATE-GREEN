@@ -53,3 +53,22 @@ body { @apply bg-background text-foreground; }
 
 .noise { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
 .grid-pattern { background-image: linear-gradient(to right, oklch(0.8 0.02 255 / .08) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.8 0.02 255 / .08) 1px, transparent 1px); background-size: 44px 44px; }
+
+.network-orbit { transform-origin: center; animation: orbit-spin 18s linear infinite; }
+.network-orbit-two { animation-duration: 13s; animation-direction: reverse; }
+.network-orbit-three { animation-duration: 9s; }
+.network-scan { animation: scan-line 3.6s ease-in-out infinite; box-shadow: 0 0 14px var(--accent); }
+.network-core { animation: core-pulse 2.2s ease-in-out infinite; }
+.network-node { animation: node-pulse 2.4s ease-in-out infinite; }
+.network-node-2 { animation-delay: -.6s; }
+.network-node-3 { animation-delay: -1.2s; }
+.network-node-4 { animation-delay: -1.8s; }
+
+@keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes scan-line { 0%, 100% { opacity: .15; transform: scaleX(.35); } 50% { opacity: .9; transform: scaleX(1); } }
+@keyframes core-pulse { 0%, 100% { transform: scale(.78); opacity: .35; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes node-pulse { 0%, 100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.35); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .network-orbit, .network-scan, .network-core, .network-node { animation: none; }
+}

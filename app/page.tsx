@@ -11,8 +11,6 @@ const copy = {
     heroTag: 'WEB3 INFRASTRUCTURE / 2026',
     heroTitle: <>Build the rails<br /><span className="text-accent">for open value.</span></>,
     heroText: 'MAKEO INNOVATE PTE builds next-generation infrastructure for an open economy — faster, safer, and closer to everyone.',
-    explore: 'Explore products',
-    whitepaper: 'Read whitepaper',
     productsLabel: 'WHAT WE BUILD',
     productsTitle: <>Complex technology,<br />simply at work.</>,
     productsIntro: 'We do not predict the future. We lay its foundations.',
@@ -37,8 +35,6 @@ const copy = {
     heroTag: 'WEB3 基础设施 / 2026',
     heroTitle: <>重塑价值<br /><span className="text-accent">流动的方式。</span></>,
     heroText: 'MAKEO INNOVATE PTE 为开放经济打造下一代基础设施。更快、更安全，也更接近每一个人。',
-    explore: '探索产品',
-    whitepaper: '阅读白皮书',
     productsLabel: '我们构建什么',
     productsTitle: <>复杂的技术，<br />简单地工作。</>,
     productsIntro: '我们不预测未来。我们为它铺设底层。',
@@ -122,18 +118,15 @@ export default function Page() {
           <p className="mt-8 max-w-md text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
             {t.heroText}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#products" className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:gap-5">{t.explore} <ArrowUpRight className="size-4" /></a>
-            <a href="#ecosystem" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-card">{t.whitepaper} <ArrowUpRight className="size-4" /></a>
-          </div>
         </div>
         <div className="relative min-h-[400px] lg:min-h-[520px]" aria-label="Nova Layer 网络可视化">
           <div className="absolute inset-0 grid-pattern rounded-[2rem] border border-border/60" />
-          <div className="absolute inset-8 rounded-full border border-accent/25" />
-          <div className="absolute inset-20 rounded-full border border-accent/20" />
-          <div className="absolute inset-32 rounded-full border border-accent/15" />
-          <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent/50 bg-accent/10 shadow-[0_0_80px_var(--accent)]"><Zap className="size-10 text-accent" /></div>
-          {[['18%', '24%'], ['74%', '18%'], ['22%', '76%'], ['78%', '70%']].map(([x, y], i) => <span key={i} className="absolute size-3 rounded-full bg-accent shadow-[0_0_20px_var(--accent)]" style={{ left: x, top: y }} />)}
+          <div className="network-orbit network-orbit-one absolute inset-8 rounded-full border border-accent/25" />
+          <div className="network-orbit network-orbit-two absolute inset-20 rounded-full border border-accent/20" />
+          <div className="network-orbit network-orbit-three absolute inset-32 rounded-full border border-accent/15" />
+          <div className="network-scan absolute inset-x-8 top-1/2 h-px bg-accent/50" />
+          <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/10 shadow-[0_0_80px_var(--accent)]"><span className="network-core absolute inset-3 rounded-full border border-accent/60" /><Zap className="relative z-10 size-10 text-accent" /></div>
+          {[['18%', '24%'], ['74%', '18%'], ['22%', '76%'], ['78%', '70%']].map(([x, y], i) => <span key={i} className={`network-node network-node-${i + 1} absolute size-3 rounded-full bg-accent shadow-[0_0_20px_var(--accent)]`} style={{ left: x, top: y }} />)}
           <div className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.15em] text-muted-foreground">{t.live}</div>
           <div className="absolute right-5 top-5 font-mono text-[10px] tracking-[0.15em] text-accent">MAKEO-01 / ONCHAIN</div>
         </div>
