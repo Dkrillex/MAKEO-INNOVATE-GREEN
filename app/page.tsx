@@ -3,7 +3,12 @@
 import { useState } from 'react'
 import { ArrowUpRight, ChevronDown, Menu, X, Zap, ShieldCheck, Boxes, Network } from 'lucide-react'
 
-const navItems = ['产品', '解决方案', '生态', '关于我们']
+const navItems = [
+  { label: '产品', href: '#products' },
+  { label: '解决方案', href: '#products' },
+  { label: '生态', href: '#ecosystem' },
+  { label: '关于我们', href: '#contact' },
+]
 
 const capabilities = [
   {
@@ -43,8 +48,8 @@ export default function Page() {
           </a>
           <nav className="hidden items-center gap-8 md:flex" aria-label="主导航">
             {navItems.map((item) => (
-              <a key={item} href={`#${item}`} onClick={() => setActive(item)} className={`text-sm transition-colors ${active === item ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
-                {item}
+              <a key={item.label} href={item.href} onClick={() => setActive(item.label)} className={`text-sm transition-colors ${active === item.label ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
+                {item.label}
               </a>
             ))}
           </nav>
@@ -55,7 +60,7 @@ export default function Page() {
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
-        {menuOpen && <nav className="border-t border-border/70 px-6 py-4 md:hidden">{navItems.map((item) => <a key={item} href={`#${item}`} onClick={() => setMenuOpen(false)} className="block py-3 text-sm text-muted-foreground">{item}</a>)}</nav>}
+        {menuOpen && <nav className="border-t border-border/70 px-6 py-4 md:hidden">{navItems.map((item) => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block py-3 text-sm text-muted-foreground">{item.label}</a>)}</nav>}
       </header>
 
       <section id="top" className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-32">
@@ -70,8 +75,8 @@ export default function Page() {
             Nova Layer 为开放经济打造下一代基础设施。更快、更安全，也更接近每一个人。
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#产品" className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:gap-5">探索产品 <ArrowUpRight className="size-4" /></a>
-            <a href="#生态" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-card">阅读白皮书 <ArrowUpRight className="size-4" /></a>
+            <a href="#products" className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:gap-5">探索产品 <ArrowUpRight className="size-4" /></a>
+            <a href="#ecosystem" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-card">阅读白皮书 <ArrowUpRight className="size-4" /></a>
           </div>
         </div>
         <div className="relative min-h-[400px] lg:min-h-[520px]" aria-label="Nova Layer 网络可视化">
@@ -86,14 +91,14 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="产品" className="border-y border-border/70 bg-card/40">
+      <section id="products" className="border-y border-border/70 bg-card/40">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">WHAT WE BUILD</p><h2 className="mt-4 max-w-xl text-4xl font-medium tracking-[-0.045em] sm:text-5xl">复杂的技术，<br />简单地工作。</h2></div><p className="max-w-xs text-sm leading-6 text-muted-foreground">我们不预测未来。我们为它铺设底层。</p></div>
           <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">{capabilities.map(({ icon: Icon, eyebrow, title, text }) => <article key={eyebrow} className="group bg-background p-8 transition-colors hover:bg-card md:p-10"><Icon className="mb-16 size-7 text-accent transition-transform group-hover:scale-110" /><p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">{eyebrow}</p><h3 className="mt-4 text-2xl font-medium tracking-tight">{title}</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">{text}</p><ArrowUpRight className="mt-10 size-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></article>)}</div>
         </div>
       </section>
 
-      <section id="生态" className="mx-auto max-w-7xl px-6 py-24 lg:px-10"><div className="grid gap-12 lg:grid-cols-2"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">THE ECOSYSTEM</p><h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">开放，才有<br />真正的增长。</h2></div><div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-6 font-mono text-xs tracking-[0.15em] text-muted-foreground"><span>POLYGON</span><span>ARBITRUM</span><span>CHAINLINK</span><span>BASE</span><span>OP MAINNET</span><span>+ 120 BUILDERS</span></div></div></section>
+      <section id="ecosystem" className="mx-auto max-w-7xl px-6 py-24 lg:px-10"><div className="grid gap-12 lg:grid-cols-2"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">THE ECOSYSTEM</p><h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">开放，才有<br />真正的增长。</h2></div><div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-6 font-mono text-xs tracking-[0.15em] text-muted-foreground"><span>POLYGON</span><span>ARBITRUM</span><span>CHAINLINK</span><span>BASE</span><span>OP MAINNET</span><span>+ 120 BUILDERS</span></div></div></section>
 
       <section id="contact" className="mx-6 mb-6 rounded-[2rem] bg-primary px-6 py-20 text-primary-foreground sm:px-12 lg:mx-10 lg:px-20"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row md:items-end"><div><p className="font-mono text-xs tracking-[0.2em] text-accent">BUILD WITH US</p><h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-[-0.05em] sm:text-6xl">下一层，<br />现在开始。</h2></div><a href="mailto:hello@novalayer.xyz" className="inline-flex w-fit items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-105">hello@novalayer.xyz <ArrowUpRight className="size-4" /></a></div></section>
       <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 font-mono text-[10px] tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-10"><span>© 2026 NOVA LAYER FOUNDATION</span><span>BUILT FOR AN OPEN INTERNET ↗</span></footer>
